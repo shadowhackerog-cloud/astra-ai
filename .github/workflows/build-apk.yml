@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Extract Astra project
         run: unzip -o astra_ai_phone_build.zip
@@ -31,7 +31,7 @@ jobs:
           gradle-version: "8.9"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
